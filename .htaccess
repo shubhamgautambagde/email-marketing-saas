@@ -1,0 +1,8 @@
+# Point document root at public/ if possible. This file is a fallback for
+# hosts where the app root is the docroot: route everything into public/.
+RewriteEngine On
+RewriteRule ^$ public/index.php [L]
+RewriteCond %{REQUEST_URI} !^/public/
+RewriteRule ^(.*)$ public/$1 [L]
+# Block direct access to private folders
+RedirectMatch 403 ^/(app|config\.php|database|storage|scripts|tests)(/.*)?$

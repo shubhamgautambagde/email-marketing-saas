@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MailDesk — Email Marketing SaaS | Interactive Demo</title>
+<meta name="description" content="Permission-based email marketing SaaS: lists, double opt-in, segments, templates, campaigns, suppressions and reporting. Interactive browser demo with simulated sending.">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#120e24;--panel:#1d1740;--panel2:#251d52;--ink:#f4f1ff;--mut:#b9b2dd;--line:rgba(255,255,255,.13);--vio:#8b5cf6;--pink:#ec4899;--amber:#f59e0b;--teal:#2dd4bf;--r:18px}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:radial-gradient(900px 500px at 85% -5%,rgba(236,72,153,.28),transparent 60%),radial-gradient(800px 500px at -10% 20%,rgba(139,92,246,.32),transparent 60%),var(--bg);color:var(--ink);line-height:1.6;overflow-x:hidden}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px;width:100%}
+a{color:inherit}
+.banner{background:linear-gradient(90deg,#7c2d12,#92400e);color:#fff7ed;text-align:center;padding:10px 24px;font-size:.9rem}
+.banner strong{color:#fde68a}
+header{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);background:rgba(18,14,36,.72);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.2rem;text-decoration:none}
+.logo-badge{width:38px;height:38px;border-radius:11px;background:linear-gradient(135deg,var(--vio),var(--pink));display:grid;place-items:center;box-shadow:0 8px 24px rgba(236,72,153,.45)}
+nav.links{display:flex;gap:20px;flex-wrap:wrap}
+nav.links a{text-decoration:none;color:var(--mut);font-weight:600}
+nav.links a:hover{color:#fff}
+.btn{display:inline-block;background:linear-gradient(135deg,var(--vio),var(--pink));color:#fff;text-decoration:none;font-weight:700;padding:12px 22px;border-radius:12px;border:0;cursor:pointer;font-size:1rem;box-shadow:0 10px 28px rgba(139,92,246,.4);transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.ghost{background:rgba(255,255,255,.07);border:1px solid var(--line);box-shadow:none}
+.btn.small{padding:8px 14px;font-size:.9rem}
+.btn:disabled{opacity:.55;cursor:not-allowed;transform:none}
+.hero{padding:72px 0 44px;text-align:center}
+.pill{display:inline-block;border:1px solid var(--line);background:rgba(255,255,255,.06);border-radius:999px;padding:6px 16px;color:var(--mut);font-size:.88rem;font-weight:600}
+h1{font-size:clamp(2.2rem,5.6vw,3.9rem);line-height:1.12;letter-spacing:-.02em;margin:20px auto 16px;max-width:860px}
+.grad{background:linear-gradient(90deg,#c4b5fd,#f9a8d4,#fcd34d,#c4b5fd);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:slide 7s linear infinite}
+@keyframes slide{to{background-position:220% 0}}
+.lead{color:var(--mut);font-size:1.15rem;max-width:720px;margin:0 auto 28px}
+.cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.note{color:var(--mut);font-size:.92rem;margin-top:16px}
+section{padding:56px 0}
+h2{font-size:clamp(1.7rem,3.6vw,2.4rem);letter-spacing:-.01em;margin-bottom:10px}
+.sub{color:var(--mut);max-width:720px;margin-bottom:30px}
+.center{text-align:center}.center .sub{margin-left:auto;margin-right:auto}
+/* mockup */
+.mock-zone{position:relative;max-width:880px;margin:48px auto 8px;padding:0 8px}
+.mock{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:22px;padding:22px;text-align:left;box-shadow:0 34px 80px rgba(0,0,0,.5)}
+.mock-top{display:flex;gap:8px;margin-bottom:18px}
+.dot{width:11px;height:11px;border-radius:50%}
+.mock-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:18px}
+.mock-card{background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:14px;padding:16px}
+.mock-card h3{font-size:1rem;margin-bottom:8px}
+.mock-card p{color:var(--mut);font-size:.92rem}
+.bar{height:9px;border-radius:99px;background:rgba(255,255,255,.1);margin:10px 0;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--vio),var(--pink))}
+.chip{display:inline-block;background:rgba(45,212,191,.16);color:#5eead4;border:1px solid rgba(45,212,191,.4);padding:2px 10px;border-radius:999px;font-size:.8rem;font-weight:700}
+.chip.warn{background:rgba(245,158,11,.15);color:#fcd34d;border-color:rgba(245,158,11,.45)}
+.badge-float{position:absolute;background:rgba(37,29,82,.92);border:1px solid var(--line);border-radius:14px;padding:10px 14px;font-size:.85rem;font-weight:700;box-shadow:0 16px 40px rgba(0,0,0,.45);backdrop-filter:blur(8px)}
+.bf1{top:-18px;right:2%}.bf2{bottom:-18px;left:2%}
+.badge-float span{display:block;color:var(--mut);font-weight:500;font-size:.78rem}
+/* interactive demo */
+.demo-shell{background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.02));border:1px solid var(--line);border-radius:24px;padding:26px;box-shadow:0 30px 70px rgba(0,0,0,.4)}
+.demo-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.panel{background:rgba(18,14,36,.55);border:1px solid var(--line);border-radius:var(--r);padding:20px;min-width:0}
+.panel h3{margin-bottom:6px}
+.panel .hint{color:var(--mut);font-size:.9rem;margin-bottom:14px}
+label{display:block;font-weight:700;font-size:.92rem;margin:14px 0 6px}
+input,textarea,select{width:100%;background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:11px;color:var(--ink);padding:11px 13px;font:inherit}
+input:focus,textarea:focus{outline:2px solid var(--vio);outline-offset:1px}
+textarea{min-height:150px;resize:vertical}
+.var-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.var-btn{background:rgba(139,92,246,.18);border:1px solid rgba(139,92,246,.5);color:#ddd6fe;border-radius:999px;padding:5px 12px;cursor:pointer;font-weight:700;font-size:.85rem}
+.var-btn:hover{background:rgba(139,92,246,.35)}
+.recipient{display:flex;justify-content:space-between;align-items:center;gap:10px;background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:12px;padding:10px 13px;margin-bottom:8px;font-size:.93rem;flex-wrap:wrap}
+.recipient small{color:var(--mut);display:block}
+.status{font-size:.76rem;font-weight:800;padding:3px 9px;border-radius:999px;white-space:nowrap}
+.st-sub{background:rgba(45,212,191,.16);color:#5eead4}
+.st-pend{background:rgba(245,158,11,.16);color:#fcd34d}
+.st-unsub{background:rgba(236,72,153,.16);color:#f9a8d4}
+.add-row{display:grid;grid-template-columns:1fr 1fr auto;gap:9px;margin-top:12px}
+.add-row input{min-width:0}
+.check{display:flex;gap:10px;align-items:flex-start;font-weight:500;font-size:.92rem;color:var(--mut)}
+.check input{width:auto;margin-top:4px}
+.mail-preview{background:#fff;color:#1f2430;border-radius:14px;overflow:hidden}
+.mail-head{background:#f3f0ff;padding:14px 18px;border-bottom:1px solid #e5e0ff;font-size:.92rem}
+.mail-head b{color:#4c1d95}
+.mail-body{padding:20px 18px;white-space:pre-wrap;word-break:break-word;min-height:150px}
+.mail-foot{padding:14px 18px;border-top:1px solid #eee;color:#6b7280;font-size:.83rem}
+.mail-foot a{color:#7c3aed}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:16px}
+.stat{background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:14px;padding:14px;text-align:center}
+.stat b{font-size:1.45rem;display:block}
+.stat span{color:var(--mut);font-size:.82rem}
+.progress{height:12px;background:rgba(255,255,255,.1);border-radius:99px;overflow:hidden;margin:14px 0 6px}
+.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--teal),var(--vio),var(--pink));transition:width .35s}
+.log{background:#0b0820;border:1px solid var(--line);border-radius:12px;padding:13px 15px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.84rem;color:#c4b5fd;max-height:170px;overflow:auto;white-space:pre-wrap;margin-top:14px}
+.alert{border-radius:12px;padding:12px 15px;margin-top:14px;font-size:.93rem;display:none}
+.alert.show{display:block}
+.alert.err{background:rgba(236,72,153,.14);border:1px solid rgba(236,72,153,.5)}
+.alert.ok{background:rgba(45,212,191,.12);border:1px solid rgba(45,212,191,.45)}
+/* features */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.02));border:1px solid var(--line);border-radius:var(--r);padding:24px;transition:transform .25s,border-color .25s}
+.card:hover{transform:translateY(-5px);border-color:rgba(196,181,253,.55)}
+.icon{width:48px;height:48px;border-radius:13px;display:grid;place-items:center;background:linear-gradient(135deg,rgba(139,92,246,.35),rgba(236,72,153,.3));margin-bottom:15px}
+.card h3{margin-bottom:7px}.card p{color:var(--mut);font-size:.96rem}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.step{background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:var(--r);padding:22px}
+.step .num{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--vio),var(--pink));display:grid;place-items:center;font-weight:800;margin-bottom:12px}
+.step p{color:var(--mut);font-size:.94rem}
+.price-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;align-items:stretch}
+.plan{background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:20px;padding:28px;display:flex;flex-direction:column}
+.plan.hot{border:2px solid var(--pink);background:linear-gradient(180deg,rgba(236,72,153,.14),rgba(139,92,246,.08));transform:scale(1.03);box-shadow:0 24px 60px rgba(236,72,153,.25)}
+.plan .tag{align-self:flex-start;background:linear-gradient(90deg,var(--vio),var(--pink));padding:3px 12px;border-radius:999px;font-size:.78rem;font-weight:800;margin-bottom:12px}
+.amount{font-size:2.3rem;font-weight:800;margin:8px 0}
+.amount small{font-size:.95rem;color:var(--mut);font-weight:600}
+.plan ul{list-style:none;color:var(--mut);margin:14px 0 22px;flex:1}
+.plan li{padding:6px 0 6px 26px;position:relative}
+.plan li::before{content:"✓";position:absolute;left:2px;color:var(--teal);font-weight:800}
+details{background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin-bottom:12px}
+summary{cursor:pointer;font-weight:700}
+details p{color:var(--mut);margin-top:9px}
+.limits{background:rgba(245,158,11,.09);border:1px solid rgba(245,158,11,.4);border-radius:var(--r);padding:24px}
+.limits li{margin:7px 0 7px 20px;color:#fde9c8}
+footer{border-top:1px solid var(--line);padding:36px 0 46px;color:var(--mut)}
+.foot{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+@media(max-width:900px){.grid,.steps,.price-grid{grid-template-columns:1fr 1fr}.demo-grid{grid-template-columns:1fr}.plan.hot{transform:none}}
+@media(max-width:600px){.wrap{padding:0 18px}.grid,.steps,.price-grid,.mock-grid,.stats{grid-template-columns:1fr}.add-row{grid-template-columns:1fr}.badge-float{position:static;display:inline-block;margin:8px 4px 0}.hero{padding-top:44px}nav.links{gap:13px;font-size:.93rem}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
+
+.tool-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;align-items:center}
+.tabs{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}
+.tab-btn{background:rgba(255,255,255,.06);border:1px solid var(--line);color:var(--mut);border-radius:999px;padding:9px 18px;cursor:pointer;font-weight:800;font-family:inherit}
+.tab-btn[aria-selected="true"]{background:linear-gradient(135deg,var(--vio),var(--pink));color:#fff}
+.tab-panel{display:none}.tab-panel.active{display:block}
+.mini-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+.bar-row{display:grid;grid-template-columns:180px 1fr 44px;gap:12px;align-items:center;margin:10px 0;font-size:.92rem}
+.bar-track{height:12px;background:rgba(255,255,255,.1);border-radius:999px;overflow:hidden}
+.bar-track i{display:block;height:100%;background:linear-gradient(90deg,var(--teal),var(--vio),var(--pink));border-radius:999px}
+.plan-note{display:none;margin-top:22px;border:1px dashed rgba(245,158,11,.55);background:rgba(245,158,11,.09);border-radius:14px;padding:18px 20px;color:#fde9c8}
+.plan-note.show{display:block}
+.plan.selected{outline:2px solid var(--pink);outline-offset:3px}
+.result-box{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-top:14px;color:var(--mut);background:rgba(18,14,36,.55)}
+.seg-btn{background:rgba(139,92,246,.16);border:1px solid rgba(139,92,246,.5);color:#ddd6fe;border-radius:999px;padding:7px 14px;cursor:pointer;font-weight:700;font-family:inherit}
+.seg-btn:hover{background:rgba(139,92,246,.35)}
+.icon-btn{background:transparent;border:1px solid var(--line);color:var(--mut);border-radius:8px;padding:4px 9px;cursor:pointer;font-size:.78rem;font-weight:700;font-family:inherit}
+.icon-btn:hover{color:#fff;border-color:var(--vio)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:900px){.mini-grid,.row2{grid-template-columns:1fr}.bar-row{grid-template-columns:130px 1fr 40px}}
+</style>
+</head>
+<body>
+<div class="banner"><strong>Static interactive demo:</strong> this page runs in your browser only. The full PHP + MySQL app needs your own hosting — it does not run on GitHub Pages, and no real email is sent here.</div>
+<header><div class="wrap nav">
+<a class="logo" href="#top"><span class="logo-badge"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="m2 7 10 7L22 7"/></svg></span>MailDesk</a>
+<nav class="links" aria-label="Main"><a href="#demo">Live demo</a><a href="#features">Features</a><a href="#how">How it works</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a><a href="https://github.com/shubhamgautambagde/email-marketing-saas">GitHub</a></nav>
+</div></header>
+
+<main id="top">
+<div class="wrap hero">
+<span class="pill">Permission-based email marketing · PHP 8 + MySQL</span>
+<h1>Send campaigns people <span class="grad">actually asked for.</span></h1>
+<p class="lead">Lists, double opt-in consent, segments, sanitized templates, scheduling, one-click unsubscribe and automatic suppressions — a self-hosted email marketing SaaS for small businesses and agencies.</p>
+<div class="cta"><a class="btn" href="#demo">Try the interactive demo</a><a class="btn ghost" href="https://github.com/shubhamgautambagde/email-marketing-saas">View source on GitHub</a></div>
+<p class="note">Opt-in lists only. No purchased lists, no spam, no fake sending.</p>
+
+<div class="mock-zone" aria-hidden="true">
+<div class="mock">
+<div class="mock-top"><span class="dot" style="background:#f87171"></span><span class="dot" style="background:#fbbf24"></span><span class="dot" style="background:#34d399"></span></div>
+<div class="mock-grid">
+<div class="mock-card"><h3>October offers campaign</h3><p>Audience: subscribed, non-suppressed list members only. Duplicates are blocked automatically.</p><div class="bar"><i style="width:72%"></i></div><p>Queue progress shown per recipient</p></div>
+<div class="mock-card"><h3>Consent health</h3><p><span class="chip">Double opt-in</span> <span class="chip warn">Suppressed: never emailed</span></p><p style="margin-top:10px">Every subscriber carries a consent-event log with source and time.</p></div>
+</div></div>
+<div class="badge-float bf1">One-click unsubscribe<span>List-Unsubscribe-Post supported</span></div>
+<div class="badge-float bf2">Bounce webhooks<span>Auto-suppress hard bounces</span></div>
+</div>
+</div>
+
+<section id="demo"><div class="wrap">
+<h2 class="reveal">Interactive demo — build a campaign</h2>
+<p class="sub reveal">Everything below works in your browser with sample data saved to localStorage. “Send” is a clearly labeled <strong>simulation</strong>: no email leaves this page. The real app queues to your own SMTP/provider and marks campaigns <code>blocked_no_provider</code> until one is connected.</p>
+<div class="demo-shell reveal">
+<div class="demo-grid">
+<div>
+<div class="panel">
+<h3>1 · Campaign editor</h3>
+<p class="hint">Use variables — they personalize per recipient in the preview.</p>
+<label for="fromName">From name</label>
+<input id="fromName" value="Your Studio">
+<label for="subject">Subject line</label>
+<input id="subject" value="Hi {{name}}, your October offer is ready">
+<div class="var-row" aria-label="Insert variable">
+<button class="var-btn" data-var="{{name}}" type="button">+ {{name}}</button>
+<button class="var-btn" data-var="{{email}}" type="button">+ {{email}}</button>
+<button class="var-btn" data-var="{{plan}}" type="button">+ {{plan}}</button>
+</div>
+<label for="body">Email body</label>
+<textarea id="body">Hello {{name}},
+
+Thanks for subscribing. As a {{plan}} member, you get early access to our October offer — no spam, just this one useful update.
+
+You are receiving this because you opted in. Unsubscribe anytime with one click.</textarea>
+<div class="row2">
+<div><label for="campNameE">Campaign name</label><input id="campNameE" value="October offers"></div>
+<div><label for="schedE">Schedule (local time, label only in demo)</label><input id="schedE" type="datetime-local"></div>
+</div>
+<p class="hint" id="schedNoteE" style="margin-top:8px"></p>
+<div class="row2">
+<div><label for="tplNameE">Save current template as</label><input id="tplNameE" placeholder="e.g. October offer"></div>
+<div><label for="savedTplE">Saved templates (this browser)</label><select id="savedTplE"><option value="">None saved yet</option></select></div>
+</div>
+<div class="tool-row">
+<button class="btn small ghost" id="saveTplE" type="button">Save template</button>
+<button class="btn small ghost" id="loadTplE" type="button">Load saved</button>
+<button class="btn small ghost" id="deleteTplE" type="button">Delete saved</button>
+</div>
+<div class="tool-row">
+<button class="btn small ghost" id="saveDraftE" type="button">Save campaign draft</button>
+<button class="btn small ghost" id="loadDraftE" type="button">Load draft</button>
+<button class="btn small ghost" id="copySubject" type="button">Copy subject</button>
+<button class="btn small ghost" id="copyBody" type="button">Copy body</button>
+<button class="btn small ghost" id="copyPreviewE" type="button">Copy preview</button>
+<button class="btn small ghost" id="testSendBtn" type="button">Test-send simulation</button>
+</div>
+<p class="hint" style="margin-top:10px">Variable buttons insert into whichever field you last clicked (subject or body). Test-send is a labeled simulation — no email is sent.</p>
+<label for="previewFor">Preview as</label>
+<select id="previewFor"></select>
+</div>
+
+<div class="panel" style="margin-top:22px">
+<h3>2 · Recipient sample list</h3>
+<p class="hint">Only <strong>subscribed</strong> people are included. Pending double opt-in and unsubscribed addresses are excluded — exactly like the real queue.</p>
+<div id="recipients"></div>
+<div class="add-row">
+<input id="newName" placeholder="Name" aria-label="New recipient name">
+<input id="newEmail" placeholder="email@example.com" aria-label="New recipient email" type="email">
+<button class="btn small" id="addBtn" type="button">Add</button>
+</div>
+<label class="check" style="margin-top:14px"><input type="checkbox" id="consentCheck"> <span>I attest this person gave permission to receive email (consent source: demo form). Without this, they stay <em>pending</em> for double opt-in.</span></label>
+<div class="alert err" id="formAlert" role="alert"></div>
+<p class="hint" style="margin-top:12px" id="audienceNote"></p>
+<label for="searchRecip">Search recipients (name, email or plan)</label>
+<input id="searchRecip" placeholder="Search…" autocomplete="off">
+<div class="row2">
+<div><label for="filterStatus">Status filter</label><select id="filterStatus"><option value="all">All statuses</option><option value="subscribed">Subscribed</option><option value="pending">Pending double opt-in</option><option value="unsubscribed">Unsubscribed / suppressed</option></select></div>
+<div><label for="filterPlan">Plan filter</label><select id="filterPlan"><option value="all">All plans</option></select></div>
+</div>
+<p class="hint" id="shownNoteE" style="margin-top:10px"></p>
+<div class="tool-row">
+<button class="btn small ghost" id="exportCsvE" type="button">Export shown CSV</button>
+<button class="btn small ghost" id="exportJsonE" type="button">Export shown JSON</button>
+<button class="btn small ghost" id="copyRecips" type="button">Copy shown recipients</button>
+<button class="btn small ghost" id="cancelEditE" type="button" style="display:none">Cancel edit</button>
+</div>
+<label for="importBoxE">Paste-import (one per line: Name, email@example.com, Plan)</label>
+<textarea id="importBoxE" style="min-height:80px" placeholder="Meera Nair, meera@example.com, Growth"></textarea>
+<button class="btn small ghost" id="importBtnE" type="button" style="margin-top:10px">Import recipients</button>
+<p class="hint" style="margin-top:8px">Imported people become <b>subscribed</b> only if the consent-attestation checkbox above is ticked; otherwise they stay <b>pending</b> for double opt-in.</p>
+</div>
+</div>
+
+<div>
+<div class="panel">
+<h3>3 · Live email preview</h3>
+<p class="hint">Updates as you type. This is a browser preview, not a delivered email.</p>
+<div class="mail-preview">
+<div class="mail-head">From: <b id="pvFrom"></b><br>Subject: <b id="pvSubject"></b><br>To: <span id="pvTo"></span></div>
+<div class="mail-body" id="pvBody"></div>
+<div class="mail-foot">You received this because you subscribed. <a href="#" id="unsubLink">Unsubscribe</a> · One-click unsubscribe (List-Unsubscribe-Post) is supported by the full app. Unsubscribed addresses are suppressed and removed from queues.</div>
+</div>
+</div>
+
+<div class="panel" style="margin-top:22px">
+<h3>4 · Send simulation</h3>
+<p class="hint"><strong>Simulation only.</strong> Opens/clicks below are generated in your browser to show how reporting looks — they are not real delivery data.</p>
+<button class="btn" id="sendBtn" type="button">Simulate send to subscribed list</button>
+<button class="btn ghost" id="resetBtn" type="button">Reset demo data</button>
+<div class="progress" aria-hidden="true"><i id="progBar"></i></div>
+<p class="hint" id="progText">Not simulated yet.</p>
+<div class="stats">
+<div class="stat"><b id="stQueued">0</b><span>Queued (sim.)</span></div>
+<div class="stat"><b id="stSent">0</b><span>Handed off (sim.)</span></div>
+<div class="stat"><b id="stOpen">0</b><span>Opens (sim.)</span></div>
+<div class="stat"><b id="stClick">0</b><span>Clicks (sim.)</span></div>
+</div>
+<div class="log" id="log" aria-live="polite">Demo ready. Sample recipients loaded.</div>
+<div class="alert ok" id="sendAlert"></div>
+</div>
+</div>
+</div>
+<div class="panel" style="margin-top:22px" id="moreToolsE">
+<h3>5 · Lists, segments, suppressions &amp; webhooks (browser demo)</h3>
+<p class="hint">These mirror the installed app's modules using only your demo data above. Webhook and sending actions are labeled simulations — real delivery needs your own SMTP/provider with SPF/DKIM/DMARC, and campaigns stay <code>blocked_no_provider</code> until one is connected.</p>
+<div class="tabs" role="tablist" aria-label="More demo tools">
+<button class="tab-btn" type="button" role="tab" aria-selected="true" data-tab="listsTab">Lists &amp; segments</button>
+<button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="suppTab">Suppression list</button>
+<button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="hookTab">Webhook simulator</button>
+<button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="reportTab">Reporting</button>
+</div>
+<div class="tab-panel active" id="listsTab" role="tabpanel">
+<div class="mini-grid">
+<div>
+<label for="newListName">Create a list</label>
+<div class="add-row" style="grid-template-columns:1fr auto;margin-top:0"><input id="newListName" placeholder="e.g. VIP customers"><button class="btn small" id="createList" type="button">Create list</button></div>
+<label for="listSel">Your lists (this browser)</label><select id="listSel"></select>
+<div class="tool-row">
+<button class="btn small ghost" id="addToList" type="button">Add preview recipient to list</button>
+<button class="btn small ghost" id="exportList" type="button">Export list CSV</button>
+<button class="btn small ghost" id="deleteList" type="button">Delete list</button>
+</div>
+<div class="result-box" id="listInfo">No list selected.</div>
+</div>
+<div>
+<h3 style="font-size:1rem;margin-bottom:8px">Saved segments (live counts)</h3>
+<p class="hint">Click a segment to filter the recipient list above.</p>
+<div class="tool-row" id="segmentBox" style="margin-top:0"></div>
+<div class="tool-row"><button class="btn small ghost" id="clearFilters" type="button">Clear search &amp; filters</button></div>
+</div>
+</div>
+</div>
+<div class="tab-panel" id="suppTab" role="tabpanel">
+<p class="hint">Unsubscribed, hard-bounced and complained addresses live here and are never emailed. Moving someone back only puts them in <b>pending</b> — they must double-opt-in again before any send.</p>
+<div id="suppList"></div>
+<div class="tool-row">
+<button class="btn small ghost" id="copySupp" type="button">Copy suppression list</button>
+<button class="btn small ghost" id="exportSupp" type="button">Export suppression CSV</button>
+</div>
+</div>
+<div class="tab-panel" id="hookTab" role="tabpanel">
+<div class="mini-grid">
+<div>
+<label for="hookRecipient">Event for recipient</label><select id="hookRecipient"></select>
+<label for="hookEvent">Provider event (simulation)</label>
+<select id="hookEvent"><option value="delivered">Delivered</option><option value="open">Open</option><option value="click">Click</option><option value="bounce">Hard bounce → suppress</option><option value="complaint">Spam complaint → suppress</option><option value="unsubscribe">Unsubscribe → suppress</option></select>
+<button class="btn small" id="fireHook" type="button" style="margin-top:14px">Simulate webhook</button>
+</div>
+<div><div class="result-box" id="hookResult" style="margin-top:0">No webhook simulated yet. In the real app these arrive as secret-protected, idempotent provider webhooks — never trust an unsigned event.</div></div>
+</div>
+</div>
+<div class="tab-panel" id="reportTab" role="tabpanel">
+<p class="hint">Computed live from the recipients and simulation counters on this page. Simulated opens/clicks are generated in your browser — they are not real delivery data.</p>
+<div id="reportBox"></div>
+<div class="tool-row">
+<button class="btn small ghost" id="refreshReport" type="button">Refresh report</button>
+<button class="btn small ghost" id="copyReport" type="button">Copy report</button>
+<button class="btn small ghost" id="exportReport" type="button">Download report JSON</button>
+</div>
+</div>
+</div>
+</div>
+</div></section>
+
+<section id="features"><div class="wrap">
+<h2 class="center reveal">Built for consent, not volume</h2>
+<p class="sub center reveal">The full application ships with these working modules — not mock screens.</p>
+<div class="grid">
+<article class="card reveal"><div class="icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#ddd6fe" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h10"/></svg></div><h3>Lists &amp; segments</h3><p>Organize consenting subscribers into lists and saved segments with live counts, search, filters and pagination.</p></article>
+<article class="card reveal"><div class="icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#ddd6fe" stroke-width="2"><path d="M12 3l7 3v5c0 5-3.5 8-7 10-3.5-2-7-5-7-10V6z"/><path d="m9 12 2 2 4-4"/></svg></div><h3>Confirmed consent</h3><p>Double opt-in links, CSV import with consent attestation and source, plus a consent-event log per subscriber.</p></article>
+<article class="card reveal"><div class="icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#ddd6fe" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 9v11"/></svg></div><h3>Templates &amp; campaigns</h3><p>Sanitized HTML templates with preview, scheduling, test sends, queueing and duplicate-send prevention.</p></article>
+<article class="card reveal"><div class="icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#ddd6fe" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="m6 6 12 12"/></svg></div><h3>Suppressions</h3><p>Unsubscribes, hard bounces and complaints are suppressed automatically and re-checked at send time — never emailed again.</p></article>
+<article class="card reveal"><div class="icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#ddd6fe" stroke-width="2"><path d="M13 2 4 14h6l-1 8 9-12h-6z"/></svg></div><h3>Delivery webhooks</h3><p>Secret-protected, idempotent provider webhooks update per-message states for delivered, bounced, complaint, open and click events.</p></article>
+<article class="card reveal"><div class="icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#ddd6fe" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg></div><h3>Reporting &amp; quotas</h3><p>Per-campaign queued / sent / bounced / unsubscribed counts from real data, sample-plan quotas, admin area and audit log.</p></article>
+</div></div></section>
+
+<section id="how"><div class="wrap">
+<h2 class="reveal">How it works</h2>
+<p class="sub reveal">From signup to a compliant send, in four honest steps.</p>
+<div class="steps">
+<div class="step reveal"><div class="num">1</div><h3>Collect consent</h3><p>Add or import subscribers with a consent attestation, or leave them pending until they confirm via double opt-in.</p></div>
+<div class="step reveal"><div class="num">2</div><h3>Build the campaign</h3><p>Pick a list and a sanitized HTML template, write the subject, and optionally schedule the send.</p></div>
+<div class="step reveal"><div class="num">3</div><h3>Queue safely</h3><p>Only subscribed, non-suppressed members are queued. Duplicates are impossible; quotas are enforced server-side.</p></div>
+<div class="step reveal"><div class="num">4</div><h3>Send via your provider</h3><p>Connect your own SMTP/provider with SPF/DKIM/DMARC. Until then, campaigns stay clearly marked blocked — nothing is faked.</p></div>
+</div></div></section>
+
+<section id="pricing"><div class="wrap">
+<h2 class="center reveal">Sample pricing (INR)</h2>
+<p class="sub center reveal">Sample plans from the code — the owner sets real prices and connects a payment gateway before charging anyone. No payment gateway is connected in this build.</p>
+<div class="price-grid">
+<div class="plan reveal"><h3>Free (sample)</h3><p class="amount">₹0<small>/month</small></p><ul><li>500 subscribers</li><li>1,000 sends/month</li><li>Lists, segments, templates</li><li>Suppression &amp; reporting</li></ul><button class="btn" type="button" data-plan="Free" data-amount="₹0" style="margin-bottom:10px">Select Free (demo)</button>
+<button class="btn" type="button" data-plan="Growth" data-amount="₹999" style="margin-bottom:10px">Select Growth (demo)</button>
+<button class="btn" type="button" data-plan="Pro" data-amount="₹2,999" style="margin-bottom:10px">Select Pro (demo)</button>
+<a class="btn ghost" href="https://github.com/shubhamgautambagde/email-marketing-saas">Get the code</a></div>
+<div class="plan hot reveal"><span class="tag">Most popular sample</span><h3>Growth (sample)</h3><p class="amount">₹999<small>/month</small></p><ul><li>5,000 subscribers</li><li>25,000 sends/month</li><li>Lists, segments, templates</li><li>Suppression &amp; reporting</li></ul><a class="btn" href="https://github.com/shubhamgautambagde/email-marketing-saas">Get the code</a></div>
+<div class="plan reveal"><h3>Pro (sample)</h3><p class="amount">₹2,999<small>/month</small></p><ul><li>25,000 subscribers</li><li>150,000 sends/month</li><li>Lists, segments, templates</li><li>Suppression &amp; reporting</li></ul><a class="btn ghost" href="https://github.com/shubhamgautambagde/email-marketing-saas">Get the code</a></div>
+</div><div class="plan-note" id="planNote" role="status"></div></div></section>
+
+<section id="faq"><div class="wrap">
+<h2 class="reveal">FAQ &amp; honest limits</h2>
+<p class="sub reveal">What this software does — and what it deliberately does not.</p>
+<details class="reveal"><summary>Can I import a purchased list?</summary><p>No. Only import people who gave you permission. Import requires a consent attestation and source; otherwise subscribers stay pending for double opt-in. There is no spam or purchased-list workflow.</p></details>
+<details class="reveal"><summary>Does it send email out of the box?</summary><p>No. SMTP/provider sending is not connected by default (<code>mail_enabled=false</code>). Campaigns can be built, queued and scheduled, but are marked <code>blocked_no_provider</code> and nothing is sent or faked. The owner must configure a mail transport, verify a sending domain (SPF/DKIM/DMARC), enable mail in config, and test carefully.</p></details>
+<details class="reveal"><summary>How do unsubscribes and compliance work?</summary><p>Every campaign includes a one-click unsubscribe link (including List-Unsubscribe-Post). Unsubscribed, bounced and complained addresses are suppressed, removed from queues, and re-checked at send time. You remain responsible for your sending domain authentication and legal compliance.</p></details>
+<details class="reveal"><summary>Are payments connected?</summary><p>No. Prices above are sample pricing. Plan changes are done by an admin until the owner integrates a payment gateway with verified webhooks.</p></details>
+<details class="reveal"><summary>What do I need to run the full app?</summary><p>Your own PHP 8.1+ hosting (target 8.3) with MySQL 8 and PDO, cron for scheduled campaigns, and your own SMTP/provider. A labeled SQLite demo mode runs locally without config. Privacy/Terms pages are placeholders for owner/legal review.</p></details>
+<div class="limits reveal" style="margin-top:22px"><h3>Honest limits</h3><ul>
+<li>Opt-in, permission-based lists only — no spam, no purchased lists, no misleading headers.</li>
+<li>No fake sending: without a connected provider, nothing is sent and reports never invent delivery.</li>
+<li>“Sent” means handed to the mail transport; delivered/bounced status comes only from provider webhooks.</li>
+<li>Payments, password-reset email and open/click tracking pixels require owner integrations.</li>
+<li>This static demo simulates sending in your browser; it stores sample data only in localStorage.</li>
+</ul></div>
+</div></section>
+</main>
+
+<footer><div class="wrap foot">
+<div><strong>MailDesk — Email Marketing SaaS</strong><br>Permission-based email only. Self-hosted PHP + MySQL.</div>
+<div><a href="https://github.com/shubhamgautambagde/email-marketing-saas">github.com/shubhamgautambagde/email-marketing-saas</a><br><a href="#demo">Interactive demo</a> · <a href="#pricing">Pricing</a> · <a href="#faq">FAQ</a></div>
+</div></footer>
+
+<script>
+(function(){
+"use strict";
+var KEY="maildesk-demo-v1";
+var seed=[
+ {name:"Aarav Mehta",email:"aarav@example.com",plan:"Growth",status:"subscribed"},
+ {name:"Priya Nair",email:"priya@example.com",plan:"Free",status:"subscribed"},
+ {name:"Rohan Shah",email:"rohan@example.com",plan:"Pro",status:"subscribed"},
+ {name:"Sneha Kulkarni",email:"sneha@example.com",plan:"Free",status:"pending"},
+ {name:"Vikram Rao",email:"vikram@example.com",plan:"Growth",status:"unsubscribed"}
+];
+var state;
+try{state=JSON.parse(localStorage.getItem(KEY))||null}catch(e){state=null}
+if(!state||!Array.isArray(state.recipients))state={recipients:JSON.parse(JSON.stringify(seed))};
+var $=function(id){return document.getElementById(id)};
+var els={from:$("fromName"),subject:$("subject"),body:$("body"),previewFor:$("previewFor"),list:$("recipients"),note:$("audienceNote"),log:$("log")};
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function fill(t,r){return t.replace(/\{\{name\}\}/g,r.name).replace(/\{\{email\}\}/g,r.email).replace(/\{\{plan\}\}/g,r.plan)}
+function current(){var i=parseInt(els.previewFor.value,10);return state.recipients[i]||state.recipients[0]}
+function renderList(){
+ els.list.innerHTML=state.recipients.map(function(r,i){
+  var cls=r.status==="subscribed"?"st-sub":r.status==="pending"?"st-pend":"st-unsub";
+  var label=r.status==="subscribed"?"Subscribed":r.status==="pending"?"Pending double opt-in":"Unsubscribed · suppressed";
+  return '<div class="recipient" data-status="'+esc(r.status)+'" data-plan="'+esc(r.plan)+'" data-search="'+esc((r.name+' '+r.email+' '+r.plan).toLowerCase())+'"><div><strong>'+esc(r.name)+'</strong><small>'+esc(r.email)+' · '+esc(r.plan)+' plan</small></div><span class="status '+cls+'">'+label+'</span><span style="display:flex;gap:6px;flex-wrap:wrap"><button class="icon-btn" type="button" data-act="edit" data-i="'+i+'">Edit</button><button class="icon-btn" type="button" data-act="toggle" data-i="'+i+'">'+(r.status==="subscribed"?"Unsubscribe":r.status==="pending"?"Confirm opt-in":"Move to pending")+'</button><button class="icon-btn" type="button" data-act="del" data-i="'+i+'">Delete</button></span></div>';
+ }).join("");
+ var keep=els.previewFor.value;
+ els.previewFor.innerHTML=state.recipients.map(function(r,i){return '<option value="'+i+'">'+esc(r.name)+' ('+esc(r.status)+')</option>'}).join("");
+ if(keep!==""&&state.recipients[keep])els.previewFor.value=keep;
+ var sub=state.recipients.filter(function(r){return r.status==="subscribed"}).length;
+ els.note.textContent="Audience for simulation: "+sub+" subscribed recipient(s). Pending and unsubscribed addresses are excluded.";
+ renderPreview();
+}
+function renderPreview(){
+ var r=current();if(!r)return;
+ $("pvFrom").textContent=els.from.value||"—";
+ $("pvSubject").textContent=fill(els.subject.value,r);
+ $("pvTo").textContent=r.name+" <"+r.email+">";
+ $("pvBody").textContent=fill(els.body.value,r);
+}
+["input","change"].forEach(function(ev){[els.from,els.subject,els.body,els.previewFor].forEach(function(el){el.addEventListener(ev,renderPreview)})});
+document.querySelectorAll(".var-btn").forEach(function(b){
+ b.addEventListener("click",function(){
+  var t=els.body;var v=b.getAttribute("data-var");
+  var s=t.selectionStart||t.value.length;
+  t.value=t.value.slice(0,s)+v+t.value.slice(t.selectionEnd||s);
+  t.focus();renderPreview();
+ });
+});
+$("addBtn").addEventListener("click",function(){
+ var name=$("newName").value.trim(),email=$("newEmail").value.trim().toLowerCase(),alertBox=$("formAlert");
+ alertBox.className="alert err";alertBox.textContent="";
+ function fail(m){alertBox.textContent=m;alertBox.classList.add("show")}
+ if(!name)return fail("Please enter a name.");
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))return fail("Please enter a valid email address.");
+ if(state.recipients.some(function(r){return r.email===email}))return fail("That email is already on the sample list (duplicates are blocked).");
+ var consented=$("consentCheck").checked;
+ state.recipients.push({name:name,email:email,plan:"Free",status:consented?"subscribed":"pending"});
+ save();renderList();
+ $("newName").value="";$("newEmail").value="";$("consentCheck").checked=false;
+ els.log.textContent+="\nAdded "+email+" as "+(consented?"subscribed (consent attested).":"pending — double opt-in confirmation required before any send.");
+ els.log.scrollTop=els.log.scrollHeight;
+});
+$("unsubLink").addEventListener("click",function(e){
+ e.preventDefault();var r=current();if(!r)return;
+ if(r.status!=="unsubscribed"){r.status="unsubscribed";save();renderList();
+  els.log.textContent+="\n"+r.email+" unsubscribed in demo and is now suppressed — excluded from future queues.";
+  els.log.scrollTop=els.log.scrollHeight;}
+});
+var sending=false;
+$("sendBtn").addEventListener("click",function(){
+ if(sending)return;
+ var audience=state.recipients.filter(function(r){return r.status==="subscribed"});
+ var alertBox=$("sendAlert");alertBox.className="alert ok";
+ if(!els.subject.value.trim()||!els.body.value.trim()){alertBox.className="alert err show";alertBox.textContent="Add a subject and body before simulating.";return}
+ if(!audience.length){alertBox.className="alert err show";alertBox.textContent="No subscribed recipients — pending/unsubscribed people are never emailed.";return}
+ sending=true;$("sendBtn").disabled=true;
+ var i=0,opens=0,clicks=0;
+ $("stQueued").textContent=audience.length;$("stSent").textContent=0;$("stOpen").textContent=0;$("stClick").textContent=0;
+ els.log.textContent="Simulation started for "+audience.length+" subscribed recipient(s). No real email is being sent.";
+ var timer=setInterval(function(){
+  if(i>=audience.length){
+   clearInterval(timer);sending=false;$("sendBtn").disabled=false;
+   $("progText").textContent="Simulation complete: "+audience.length+" handed off (simulated), "+opens+" opens, "+clicks+" clicks. These numbers are generated in your browser only.";
+   alertBox.textContent="Simulation complete — nothing was emailed. In the full app this step requires your connected SMTP/provider; without one the campaign is marked blocked_no_provider.";
+   alertBox.classList.add("show");return;
+  }
+  var r=audience[i];i++;
+  var opened=Math.random()<0.62,clicked=opened&&Math.random()<0.38;
+  if(opened)opens++;if(clicked)clicks++;
+  $("stSent").textContent=i;$("stOpen").textContent=opens;$("stClick").textContent=clicks;
+  $("progBar").style.width=Math.round(i/audience.length*100)+"%";
+  $("progText").textContent="Simulating "+i+" of "+audience.length+"…";
+  els.log.textContent+="\n[sim] "+r.email+" — handed to transport"+(opened?", opened":"")+(clicked?", clicked":"");
+  els.log.scrollTop=els.log.scrollHeight;
+ },450);
+});
+$("resetBtn").addEventListener("click",function(){
+ state={recipients:JSON.parse(JSON.stringify(seed))};save();renderList();
+ $("stQueued").textContent=0;$("stSent").textContent=0;$("stOpen").textContent=0;$("stClick").textContent=0;
+ $("progBar").style.width="0";$("progText").textContent="Demo data reset to the original sample list.";
+ els.log.textContent="Demo reset. Sample recipients restored.";
+});
+window.MailDeskDemo={get state(){return state},save:save,renderList:renderList,esc:esc,fill:fill,current:current,els:els,seed:seed};
+renderList();
+var io=("IntersectionObserver" in window)?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{threshold:.12}):null;
+document.querySelectorAll(".reveal").forEach(function(el){if(io)io.observe(el);else el.classList.add("in")});
+})();
+</script>
+
+<script>
+(function(){
+"use strict";
+var D=window.MailDeskDemo,$=function(id){return document.getElementById(id)};
+function logLine(t){D.els.log.textContent+="\n"+t;D.els.log.scrollTop=D.els.log.scrollHeight;}
+function download(name,text,type){var b=new Blob([text],{type:type||"text/plain"});var u=URL.createObjectURL(b);var a=document.createElement("a");a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},800);logLine("Downloaded "+name);}
+function copyText(text,label){
+  function done(){logLine((label||"Text")+" copied to clipboard.");}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done,function(){fallback()});}else fallback();
+  function fallback(){var t=document.createElement("textarea");t.value=text;t.style.position="fixed";t.style.opacity="0";document.body.appendChild(t);t.select();try{document.execCommand("copy");done();}catch(e){logLine("Copy failed — select and copy manually.");}t.remove();}
+}
+function csvCell(v){return '"'+String(v==null?"":v).replace(/"/g,'""')+'"';}
+function recipientsCsv(list){return [["name","email","plan","status"]].concat(list.map(function(r){return[r.name,r.email,r.plan,r.status]}))
+  .map(function(r){return r.map(csvCell).join(",")}).join("\n");}
+/* variable buttons insert into last-focused field */
+var lastField=D.els.body;
+[D.els.subject,D.els.body].forEach(function(el){el.addEventListener("focus",function(){lastField=el});});
+document.querySelectorAll(".var-btn").forEach(function(b){
+  b.addEventListener("click",function(e){
+    e.stopImmediatePropagation();e.preventDefault();
+    var t=lastField,v=b.getAttribute("data-var"),st=t.selectionStart==null?t.value.length:t.selectionStart,en=t.selectionEnd==null?st:t.selectionEnd;
+    t.value=t.value.slice(0,st)+v+t.value.slice(en);t.focus();
+    try{t.setSelectionRange(st+v.length,st+v.length)}catch(err){}
+    t.dispatchEvent(new Event("input",{bubbles:true}));
+  },true);
+});
+/* schedule note */
+function schedCheck(){var v=$("schedE").value;if(!v){$("schedNoteE").textContent="";return;}
+  $("schedNoteE").textContent=new Date(v)<new Date()?"Note: that time is in the past — pick a future time for a real scheduled campaign. (Demo: label only, nothing is queued on a server.)":"Scheduled label: "+new Date(v).toLocaleString()+" (demo only — no server queue).";}
+$("schedE").addEventListener("change",schedCheck);
+(function(){var d=new Date(Date.now()+3600000);$("schedE").value=d.toISOString().slice(0,16);schedCheck();})();
+/* templates */
+var TKEY="maildesk-templates-v1";
+function loadTpls(){try{return JSON.parse(localStorage.getItem(TKEY))||[]}catch(e){return[]}}
+function refreshTplSel(){var t=loadTpls();$("savedTplE").innerHTML=t.length?t.map(function(x,i){return '<option value="'+i+'">'+D.esc(x.name)+"</option>"}).join(""):'<option value="">None saved yet</option>';}
+$("saveTplE").addEventListener("click",function(){var name=$("tplNameE").value.trim()||("Template "+new Date().toLocaleTimeString());
+  if(!$("subject").value.trim()&&!$("body").value.trim()){logLine("Template is empty — nothing saved.");return;}
+  var t=loadTpls();t.push({name:name,from:$("fromName").value,subject:$("subject").value,body:$("body").value});
+  localStorage.setItem(TKEY,JSON.stringify(t));refreshTplSel();$("savedTplE").value=String(t.length-1);logLine("Template saved in this browser: "+name);});
+$("loadTplE").addEventListener("click",function(){var x=loadTpls()[Number($("savedTplE").value)];
+  if(!x){logLine("No saved template to load.");return;}
+  $("fromName").value=x.from||"";$("subject").value=x.subject||"";$("body").value=x.body||"";
+  $("body").dispatchEvent(new Event("input",{bubbles:true}));logLine("Loaded template: "+x.name);});
+$("deleteTplE").addEventListener("click",function(){var t=loadTpls(),i=Number($("savedTplE").value);
+  if(!t[i]){logLine("No saved template to delete.");return;}var n=t[i].name;t.splice(i,1);
+  localStorage.setItem(TKEY,JSON.stringify(t));refreshTplSel();logLine("Deleted saved template: "+n);});
+refreshTplSel();
+/* draft + copy + test send */
+var DKEY="maildesk-draft-v1";
+$("saveDraftE").addEventListener("click",function(){localStorage.setItem(DKEY,JSON.stringify({campName:$("campNameE").value,sched:$("schedE").value,from:$("fromName").value,subject:$("subject").value,body:$("body").value}));
+  logLine("Campaign draft saved in this browser: "+$("campNameE").value);});
+$("loadDraftE").addEventListener("click",function(){var d=null;try{d=JSON.parse(localStorage.getItem(DKEY))}catch(e){}
+  if(!d){logLine("No saved draft yet — use Save campaign draft first.");return;}
+  $("campNameE").value=d.campName||"";if(d.sched)$("schedE").value=d.sched;$("fromName").value=d.from||"";$("subject").value=d.subject||"";$("body").value=d.body||"";
+  $("body").dispatchEvent(new Event("input",{bubbles:true}));schedCheck();logLine("Draft loaded: "+(d.campName||"Untitled"));});
+$("copySubject").addEventListener("click",function(){copyText($("pvSubject").textContent,"Subject");});
+$("copyBody").addEventListener("click",function(){copyText($("pvBody").textContent,"Body");});
+$("copyPreviewE").addEventListener("click",function(){copyText("From: "+$("pvFrom").textContent+"\nSubject: "+$("pvSubject").textContent+"\nTo: "+$("pvTo").textContent+"\n\n"+$("pvBody").textContent,"Preview");});
+$("testSendBtn").addEventListener("click",function(){var r=D.current();if(!r){logLine("Add a recipient first.");return;}
+  logLine("[sim] Test send to "+r.email+" — simulated only, no email sent. Real test sends need your connected SMTP/provider.");
+  var a=$("sendAlert");a.className="alert ok show";a.textContent="Test-send simulation complete for "+r.email+" — nothing was emailed (blocked_no_provider in the full app until you connect one).";});
+/* search / filters */
+function refreshPlanFilter(){var plans=[];D.state.recipients.forEach(function(r){if(plans.indexOf(r.plan)<0)plans.push(r.plan)});
+  var cur=$("filterPlan").value;
+  $("filterPlan").innerHTML='<option value="all">All plans</option>'+plans.map(function(p){return '<option value="'+D.esc(p)+'">'+D.esc(p)+"</option>"}).join("");
+  if(plans.indexOf(cur)>-1)$("filterPlan").value=cur;}
+function shownRecipients(){var q=$("searchRecip").value.trim().toLowerCase(),st=$("filterStatus").value,pl=$("filterPlan").value;
+  return D.state.recipients.filter(function(r){return (st==="all"||r.status===st)&&(pl==="all"||r.plan===pl)&&(!q||(r.name+" "+r.email+" "+r.plan).toLowerCase().indexOf(q)>-1)});}
+function applyFilters(){var shown=shownRecipients(),emails={};shown.forEach(function(r){emails[r.email]=1});
+  document.querySelectorAll("#recipients .recipient").forEach(function(div){
+    var em=(div.querySelector("small")||{}).textContent||"";var match=shown.some(function(r){return em.indexOf(r.email)===0});
+    div.style.display=match?"":"none";});
+  $("shownNoteE").textContent="Showing "+shown.length+" of "+D.state.recipients.length+" recipient(s). Export/copy use the shown list.";}
+["searchRecip"].forEach(function(id){$(id).addEventListener("input",applyFilters)});
+["filterStatus","filterPlan"].forEach(function(id){$(id).addEventListener("change",applyFilters)});
+$("clearFilters").addEventListener("click",function(){$("searchRecip").value="";$("filterStatus").value="all";$("filterPlan").value="all";applyFilters();logLine("Search and filters cleared.");});
+/* recipient actions: edit / toggle / delete */
+var editingEmail=null;
+document.addEventListener("click",function(e){
+  var b=e.target.closest&&e.target.closest("#recipients button[data-act]");if(!b)return;
+  var r=D.state.recipients[Number(b.dataset.i)];if(!r)return;
+  if(b.dataset.act==="del"){D.state.recipients=D.state.recipients.filter(function(x){return x!==r});D.save();D.renderList();logLine("Deleted recipient "+r.email+" (demo data).");}
+  else if(b.dataset.act==="toggle"){
+    if(r.status==="subscribed"){r.status="unsubscribed";logLine(r.email+" unsubscribed and suppressed — excluded from queues.");}
+    else if(r.status==="pending"){r.status="subscribed";logLine(r.email+" confirmed double opt-in (simulated confirmation click) — now subscribed.");}
+    else{r.status="pending";logLine(r.email+" moved from suppression to pending — must double-opt-in again before any send.");}
+    D.save();D.renderList();
+  }
+  else if(b.dataset.act==="edit"){editingEmail=r.email;$("newName").value=r.name;$("newEmail").value=r.email;
+    $("addBtn").textContent="Save changes";$("cancelEditE").style.display="";$("newName").focus();
+    logLine("Editing "+r.email+" — change name/email, then Save changes. (Plan/status are changed with the row buttons.)");}
+});
+function endEdit(){editingEmail=null;$("addBtn").textContent="Add";$("cancelEditE").style.display="none";$("newName").value=$("newEmail").value="";}
+$("cancelEditE").addEventListener("click",function(){endEdit();logLine("Edit cancelled.");});
+$("addBtn").addEventListener("click",function(e){
+  if(!editingEmail)return;
+  e.stopImmediatePropagation();e.preventDefault();
+  var name=$("newName").value.trim(),email=$("newEmail").value.trim().toLowerCase(),alertBox=$("formAlert");
+  alertBox.className="alert err";alertBox.textContent="";
+  if(!name){alertBox.textContent="Please enter a name.";alertBox.classList.add("show");return;}
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){alertBox.textContent="Please enter a valid email address.";alertBox.classList.add("show");return;}
+  if(D.state.recipients.some(function(r){return r.email===email&&r.email!==editingEmail})){alertBox.textContent="That email already exists on another recipient.";alertBox.classList.add("show");return;}
+  var r=D.state.recipients.find(function(x){return x.email===editingEmail});r.name=name;r.email=email;
+  D.save();endEdit();D.renderList();logLine("Recipient updated: "+name+" <"+email+">");
+},true);
+/* export / copy / import */
+$("exportCsvE").addEventListener("click",function(){download("maildesk-recipients.csv",recipientsCsv(shownRecipients()),"text/csv");});
+$("exportJsonE").addEventListener("click",function(){download("maildesk-recipients.json",JSON.stringify(shownRecipients(),null,2),"application/json");});
+$("copyRecips").addEventListener("click",function(){copyText(shownRecipients().map(function(r){return r.name+"\t"+r.email+"\t"+r.plan+"\t"+r.status}).join("\n")||"No recipients shown.","Recipients");});
+$("importBtnE").addEventListener("click",function(){
+  var lines=$("importBoxE").value.split(/\n/).map(function(l){return l.trim()}).filter(Boolean),added=0,skipped=0;
+  var consented=$("consentCheck").checked;
+  lines.forEach(function(l){var p=l.split(",").map(function(x){return x.trim()});
+    var name=p[0],email=(p[1]||"").toLowerCase(),plan=p[2]||"Free";
+    if(!name||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)||D.state.recipients.some(function(r){return r.email===email})){skipped++;return;}
+    D.state.recipients.push({name:name,email:email,plan:plan,status:consented?"subscribed":"pending"});added++;});
+  $("importBoxE").value="";D.save();D.renderList();
+  logLine("Import: "+added+" added as "+(consented?"subscribed (consent attested).":"pending (double opt-in required).")+" "+skipped+" skipped (invalid/duplicate).");
+});
+/* tabs */
+function showTab(id){document.querySelectorAll(".tab-btn").forEach(function(b){b.setAttribute("aria-selected",b.dataset.tab===id?"true":"false")});
+  document.querySelectorAll(".tab-panel").forEach(function(p){p.classList.toggle("active",p.id===id)});
+  if(id==="reportTab")renderReport();if(id==="suppTab")renderSupp();if(id==="listsTab"){renderSegments();renderListInfo();}}
+document.querySelectorAll(".tab-btn").forEach(function(b){b.addEventListener("click",function(){showTab(b.dataset.tab)});});
+/* lists */
+var LKEY="maildesk-lists-v1";
+function loadLists(){try{var l=JSON.parse(localStorage.getItem(LKEY));if(Array.isArray(l)&&l.length)return l}catch(e){}
+  return [{name:"Main list",emails:D.state.recipients.filter(function(r){return r.status==="subscribed"}).map(function(r){return r.email})}];}
+function saveLists(l){localStorage.setItem(LKEY,JSON.stringify(l));}
+function refreshListSel(){var l=loadLists(),cur=$("listSel").value;
+  $("listSel").innerHTML=l.map(function(x,i){return '<option value="'+i+'">'+D.esc(x.name)+" ("+x.emails.length+")</option>"}).join("");
+  if(l[Number(cur)])$("listSel").value=cur;renderListInfo();}
+function currentList(){return loadLists()[Number($("listSel").value)];}
+function renderListInfo(){var l=currentList();
+  $("listInfo").textContent=l?("List “"+l.name+"”: "+l.emails.length+" member(s)"+(l.emails.length?" — "+l.emails.join(", "):". Add the preview recipient or create another list.")):"No lists yet — create one above.";}
+$("createList").addEventListener("click",function(){var name=$("newListName").value.trim();
+  if(!name){logLine("Type a list name first.");return;}
+  var l=loadLists();if(l.some(function(x){return x.name.toLowerCase()===name.toLowerCase()})){logLine("A list with that name already exists.");return;}
+  l.push({name:name,emails:[]});saveLists(l);$("newListName").value="";refreshListSel();$("listSel").value=String(l.length-1);renderListInfo();
+  logLine("List created (this browser): "+name);});
+$("listSel").addEventListener("change",renderListInfo);
+$("addToList").addEventListener("click",function(){var l=loadLists(),cur=l[Number($("listSel").value)],r=D.current();
+  if(!cur||!r){logLine("Create/select a list and a recipient first.");return;}
+  if(cur.emails.indexOf(r.email)>-1){logLine(r.email+" is already in “"+cur.name+"”.");return;}
+  cur.emails.push(r.email);saveLists(l);refreshListSel();logLine("Added "+r.email+" to list “"+cur.name+"”"+(r.status!=="subscribed"?" (note: "+r.status+" — still excluded from sends until subscribed).":"."));});
+$("exportList").addEventListener("click",function(){var l=currentList();if(!l){logLine("No list to export.");return;}
+  var members=D.state.recipients.filter(function(r){return l.emails.indexOf(r.email)>-1});
+  download("maildesk-list-"+l.name.toLowerCase().replace(/[^a-z0-9]+/g,"-")+".csv",recipientsCsv(members),"text/csv");});
+$("deleteList").addEventListener("click",function(){var l=loadLists(),i=Number($("listSel").value);
+  if(!l[i]){logLine("No list to delete.");return;}var n=l[i].name;l.splice(i,1);saveLists(l);refreshListSel();logLine("Deleted list: "+n+" (recipients themselves were not deleted).");});
+/* segments */
+function renderSegments(){
+  var segs=[{label:"All recipients",n:D.state.recipients.length,fn:function(){$("filterStatus").value="all";$("filterPlan").value="all";}},
+    {label:"Subscribed",n:D.state.recipients.filter(function(r){return r.status==="subscribed"}).length,fn:function(){$("filterStatus").value="subscribed";}},
+    {label:"Pending double opt-in",n:D.state.recipients.filter(function(r){return r.status==="pending"}).length,fn:function(){$("filterStatus").value="pending";}},
+    {label:"Suppressed",n:D.state.recipients.filter(function(r){return r.status==="unsubscribed"}).length,fn:function(){$("filterStatus").value="unsubscribed";}}];
+  var plans=[];D.state.recipients.forEach(function(r){if(plans.indexOf(r.plan)<0)plans.push(r.plan)});
+  plans.forEach(function(p){segs.push({label:p+" plan",n:D.state.recipients.filter(function(r){return r.plan===p}).length,
+    fn:(function(plan){return function(){$("filterPlan").value=plan;}})(p)});});
+  var box=$("segmentBox");box.innerHTML="";
+  segs.forEach(function(seg){var b=document.createElement("button");b.type="button";b.className="seg-btn";
+    b.textContent=seg.label+" ("+seg.n+")";
+    b.addEventListener("click",function(){seg.fn();applyFilters();
+      document.getElementById("recipients").scrollIntoView({behavior:"smooth",block:"center"});
+      logLine("Segment applied: "+seg.label+" — "+seg.n+" recipient(s).");});
+    box.appendChild(b);});
+}
+/* suppression */
+function suppressed(){return D.state.recipients.filter(function(r){return r.status==="unsubscribed"});}
+function renderSupp(){var list=suppressed();
+  $("suppList").innerHTML=list.length?list.map(function(r){
+    return '<div class="recipient"><div><strong>'+D.esc(r.name)+"</strong><small>"+D.esc(r.email)+" · suppressed — never emailed</small></div>"+
+    '<button class="icon-btn" type="button" data-supp="'+D.esc(r.email)+'">Move to pending (re-opt-in)</button></div>';}).join("")
+    :'<p class="hint">Suppression list is empty.</p>';
+  document.querySelectorAll("[data-supp]").forEach(function(b){b.addEventListener("click",function(){
+    var r=D.state.recipients.find(function(x){return x.email===b.dataset.supp});if(!r)return;
+    r.status="pending";D.save();D.renderList();logLine(r.email+" moved to pending — must double-opt-in again before any send.");});});
+}
+$("copySupp").addEventListener("click",function(){copyText(suppressed().map(function(r){return r.email}).join("\n")||"Suppression list is empty.","Suppression list");});
+$("exportSupp").addEventListener("click",function(){download("maildesk-suppression.csv",recipientsCsv(suppressed()),"text/csv");});
+/* webhook simulator */
+function refreshHookSel(){var cur=$("hookRecipient").value;
+  $("hookRecipient").innerHTML=D.state.recipients.map(function(r,i){return '<option value="'+i+'">'+D.esc(r.name)+" <"+D.esc(r.email)+"> ("+D.esc(r.status)+")</option>"}).join("");
+  if(D.state.recipients[Number(cur)])$("hookRecipient").value=cur;}
+$("fireHook").addEventListener("click",function(){
+  var r=D.state.recipients[Number($("hookRecipient").value)],ev=$("hookEvent").value,box=$("hookResult");
+  if(!r){box.textContent="Add a recipient first.";return;}
+  var msg;
+  if(ev==="bounce"||ev==="complaint"||ev==="unsubscribe"){
+    r.status="unsubscribed";D.save();D.renderList();
+    msg="Simulated "+ev+" webhook for "+r.email+": address suppressed and removed from future queues. (Simulation — real events must arrive via your provider's signed webhook.)";
+  }else{
+    msg="Simulated "+ev+" webhook for "+r.email+": recorded in reporting only; subscription status unchanged ("+r.status+"). Duplicate webhook deliveries are ignored in the real app (idempotent).";
+  }
+  box.textContent=msg;logLine("[sim webhook] "+ev+" → "+r.email);
+});
+/* reporting */
+function reportData(){
+  var rs=D.state.recipients,total=rs.length||1;
+  return {total:rs.length,subscribed:rs.filter(function(r){return r.status==="subscribed"}).length,
+    pending:rs.filter(function(r){return r.status==="pending"}).length,suppressed:suppressed().length,
+    queued:Number($("stQueued").textContent)||0,handedOff:Number($("stSent").textContent)||0,
+    opensSim:Number($("stOpen").textContent)||0,clicksSim:Number($("stClick").textContent)||0,
+    pct:function(n){return Math.round(n/total*100)}};
+}
+function bar(label,n,pct){return '<div class="bar-row"><span>'+D.esc(label)+'</span><span class="bar-track"><i style="width:'+Math.min(100,pct)+'%"></i></span><b>'+n+"</b></div>";}
+function renderReport(){var a=reportData();
+  $("reportBox").innerHTML=bar("Recipients",a.total,100)+bar("Subscribed (sendable)",a.subscribed,a.pct(a.subscribed))+
+   bar("Pending double opt-in",a.pending,a.pct(a.pending))+bar("Suppressed",a.suppressed,a.pct(a.suppressed))+
+   bar("Queued (simulation)",a.queued,a.queued?100:0)+bar("Handed off (simulation)",a.handedOff,a.queued?Math.round(a.handedOff/a.queued*100):0)+
+   bar("Opens (simulation)",a.opensSim,a.handedOff?Math.round(a.opensSim/a.handedOff*100):0)+
+   bar("Clicks (simulation)",a.clicksSim,a.handedOff?Math.round(a.clicksSim/a.handedOff*100):0);
+}
+$("refreshReport").addEventListener("click",function(){renderReport();logLine("Report refreshed from current demo data.");});
+$("copyReport").addEventListener("click",function(){var a=reportData();
+  copyText("MailDesk demo report\nRecipients: "+a.total+"\nSubscribed: "+a.subscribed+"\nPending: "+a.pending+"\nSuppressed: "+a.suppressed+
+  "\nQueued (sim): "+a.queued+"\nHanded off (sim): "+a.handedOff+"\nOpens (sim): "+a.opensSim+"\nClicks (sim): "+a.clicksSim+
+  "\nNote: simulation only — no real delivery data.","Report");});
+$("exportReport").addEventListener("click",function(){var a=reportData();delete a.pct;
+  download("maildesk-report-simulation.json",JSON.stringify({simulation:true,note:"No email was sent; opens/clicks are browser-generated.",report:a},null,2),"application/json");});
+/* pricing */
+document.querySelectorAll("[data-plan]").forEach(function(b){b.addEventListener("click",function(){
+  document.querySelectorAll(".plan").forEach(function(c){c.classList.remove("selected")});
+  b.closest(".plan").classList.add("selected");
+  var note=$("planNote");note.classList.add("show");
+  note.innerHTML="<b>"+D.esc(b.dataset.plan)+" ("+D.esc(b.dataset.amount)+"/month, sample price) selected in this demo.</b> "+
+   "No payment is taken and no plan is activated here — no payment gateway is connected in this build. "+
+   "In the installed app an admin changes plans, or the owner integrates a gateway with verified webhooks first. "+
+   '<a href="#demo" style="color:#fde68a">Continue with the free interactive demo</a>.';
+  note.scrollIntoView({behavior:"smooth",block:"nearest"});
+});});
+/* feature cards -> working demo actions */
+var featureActions=[
+  {label:"Try lists & segments",fn:function(){showTab("listsTab");$("moreToolsE").scrollIntoView({behavior:"smooth"});}},
+  {label:"See consent in demo",fn:function(){document.getElementById("demo").scrollIntoView({behavior:"smooth"});logLine("Consent demo: add someone without ticking the attestation — they stay pending.");}},
+  {label:"Try template editor",fn:function(){document.getElementById("demo").scrollIntoView({behavior:"smooth"});$("subject").focus();}},
+  {label:"Open suppression list",fn:function(){showTab("suppTab");$("moreToolsE").scrollIntoView({behavior:"smooth"});}},
+  {label:"Simulate a webhook",fn:function(){showTab("hookTab");$("moreToolsE").scrollIntoView({behavior:"smooth"});}},
+  {label:"See live report",fn:function(){showTab("reportTab");$("moreToolsE").scrollIntoView({behavior:"smooth"});}}
+];
+document.querySelectorAll("#features .card").forEach(function(card,i){if(!featureActions[i])return;
+  var b=document.createElement("button");b.type="button";b.className="btn small ghost";b.style.marginTop="16px";b.textContent=featureActions[i].label;
+  b.addEventListener("click",featureActions[i].fn);card.appendChild(b);});
+/* unsubscribe link when already suppressed: explain instead of silence */
+$("unsubLink").addEventListener("click",function(){var r=D.current();
+  if(r&&r.status==="unsubscribed")logLine(r.email+" is already unsubscribed/suppressed — nothing more to do.");});
+/* keep derived views in sync */
+var syncTimer;
+new MutationObserver(function(){clearTimeout(syncTimer);syncTimer=setTimeout(function(){
+  refreshPlanFilter();applyFilters();renderSegments();renderSupp();refreshHookSel();renderReport();},60);})
+  .observe($("recipients"),{childList:true});
+refreshPlanFilter();applyFilters();refreshListSel();renderSegments();renderSupp();refreshHookSel();renderReport();
+})();
+</script>
+
+</body>
+</html>
